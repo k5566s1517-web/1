@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البيانات الاساسية</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e6e2d3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        .mobile-frame {
+            width: 100%;
+            max-width: 400px;
+            background: #dcd8c8;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 2px solid #b0ac9e;
+        }
+        .header {
+            background: #5a6b7b;
+            color: #fff;
+            text-align: center;
+            padding: 14px 10px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .form-section { padding: 15px; }
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 6px;
+        }
+        .label {
+            background: #5a6b7b;
+            color: #fff;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: center;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        .input-box, .select-box {
+            flex: 1;
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            font-size: 15px;
+            text-align: center;
+            border-radius: 3px;
+            color: #333;
+        }
+        .checkbox-section {
+            margin: 15px 10px;
+            border: 1px solid #888;
+            border-radius: 6px;
+            padding: 15px 10px;
+            position: relative;
+            background: #d5d1c2;
+        }
+        .checkbox-title {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d5d1c2;
+            padding: 0 12px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            white-space: nowrap;
+        }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 8px;
+            margin-top: 8px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #222;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: #5a6b7b;
+            cursor: pointer;
+        }
+        .fees-section {
+            margin: 15px 10px;
+            border: 1px solid #5a6b7b;
+            border-radius: 6px;
+            padding: 15px 10px;
+            background: #c8c4b6;
+            text-align: center;
+        }
+        .fees-section h3 { color: #333; font-size: 15px; margin-bottom: 10px; }
+        .fees-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #5a6b7b;
+        }
+        .fees-row span { font-size: 14px; color: #444; }
+        .submit-btn {
+            display: block;
+            width: 90%;
+            margin: 15px auto;
+            padding: 12px;
+            background: #5a6b7b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover { background: #4a5b6b; }
+        .message {
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            display: none;
+            margin: 0 15px 10px 15px;
+            border-radius: 5px;
+        }
+        .message.success { background: #d4edda; color: #155724; display: block; }
+        .message.error { background: #f8d7da; color: #721c24; display: block; }
+        @media (max-width: 420px) {
+            .mobile-frame { border-radius: 0; border: none; max-width: 100%; }
+            body { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-frame">
+        <div class="header">البيانات الاساسية</div>
+
+        <form id="mainForm" method="POST" action="">
+            <div class="form-section">
+                <div class="row">
+                    <div class="label">الاحداثيات</div>
+                    <input type="text" class="input-box" name="coords" id="coords" placeholder="">
+                </div>
+                <div class="row">
+                    <div class="label">واجهة الموقع</div>
+                    <input type="text" class="input-box" name="front" id="front" placeholder="">
+                </div>
+                <div class="row">
+                    <div class="label">بعرض</div>
+                    <input type="text" class="input-box" name="width" id="width" placeholder="">
+                </div>
+                <div class="row">
+                    <div class="label">مساحة الارض</div>
+                    <input type="text" class="input-box" name="area" id="area" value="100" placeholder="المساحة بالمتر">
+                </div>
+                <div class="row">
+                    <div class="label">سعر المتر</div>
+                    <input type="text" class="input-box" name="pricePerMeter" id="pricePerMeter" value="2,000">
+                </div>
+                <div class="row">
+                    <div class="label">رخصة الادوار</div>
+                    <select class="select-box" name="wells" id="wells">
+                        <option>4</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>5</option>
+                        <option>6</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>10</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <div class="label">تاريخ العقد</div>
+                    <select class="select-box" name="contractDate" id="contractDate">
+                        <option>2025</option>
+                        <option>2024</option>
+                        <option>2023</option>
+                        <option>2026</option>
+                        <option>2027</option>
+                        <option>2028</option>
+                        <option>2029</option>
+                        <option>2030</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="checkbox-section">
+                <div class="checkbox-title">اختر نوع الدراسة</div>
+                <div class="checkbox-grid" id="studyOptions">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c1" value="عمارة سكنية" onchange="calculateFees()">
+                        <label for="c1">عمارة سكنية</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c2" value="سوبر ماركت" onchange="calculateFees()">
+                        <label for="c2">سوبر ماركت</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c3" value="عمارة تجارية" onchange="calculateFees()">
+                        <label for="c3">عمارة تجارية</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c4" value="نادي رياضي" onchange="calculateFees()">
+                        <label for="c4">نادي رياضي</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c5" value="تاون هاوس" onchange="calculateFees()">
+                        <label for="c5">تاون هاوس</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c6" value="محطة بنزين" onchange="calculateFees()">
+                        <label for="c6">محطة بنزين</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c7" value="كمباوند" onchange="calculateFees()">
+                        <label for="c7">كمباوند</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c8" value="مستودع" onchange="calculateFees()">
+                        <label for="c8">مستودع</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c9" value="فندق" onchange="calculateFees()">
+                        <label for="c9">فندق</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c10" value="قاعة افراح" onchange="calculateFees()">
+                        <label for="c10">قاعة افراح</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c11" value="مجمع سكني" onchange="calculateFees()">
+                        <label for="c11">مجمع سكني</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c12" value="مطعم" onchange="calculateFees()">
+                        <label for="c12">مطعم</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c13" value="مستشفى" onchange="calculateFees()">
+                        <label for="c13">مستشفى</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c14" value="سوق" onchange="calculateFees()">
+                        <label for="c14">سوق</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="studyTypes" id="c15" value="مدرسة" onchange="calculateFees()">
+                        <label for="c15">مدرسة</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fees-section">
+                <h3>الرسوم</h3>
+                <div class="fees-row">
+                    <span id="feesDisplay">1,000</span>
+                    <span>ريال</span>
+                </div>
+                <input type="hidden" name="totalFees" id="totalFees" value="1000">
+            </div>
+
+            <div id="formMessage" class="message"></div>
+
+            <button type="submit" class="submit-btn">حفظ البيانات</button>
+        </form>
+    </div>
+
+    <script>
+        const areaInput = document.getElementById('area');
+        const feesDisplay = document.getElementById('feesDisplay');
+        const totalFeesInput = document.getElementById('totalFees');
+        const checkboxes = document.querySelectorAll('input[name="studyTypes"]');
+
+        function calculateFees() {
+            let area = parseFloat(areaInput.value.replace(/,/g, '')) || 0;
+            if (area < 0) area = 0;
+
+            let baseFee = 1000 * Math.sqrt(area / 100);
+
+            let selectedCount = 0;
+            checkboxes.forEach(cb => { if (cb.checked) selectedCount++; });
+
+            let totalFee = baseFee * (1 + (selectedCount * 0.10));
+            totalFee = Math.round(totalFee);
+
+            feesDisplay.textContent = totalFee.toLocaleString('en-US');
+            totalFeesInput.value = totalFee;
+        }
+
+        areaInput.addEventListener('input', calculateFees);
+        calculateFees();
+    </script>
+</body>
+</html>
